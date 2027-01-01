@@ -14,9 +14,11 @@ header { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px 20p
 header a { color: #fff; text-decoration: none; font-weight: 900; border-radius: 99px; background: var(--soft); } .room { display: flex; gap: 8px; } .room a { font-size: 13px; letter-spacing: .06em; padding: 8px 14px; } .room a:first-child { background: #d9377f; } #who { justify-self: end; padding: 10px 18px; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .switch { display: flex; background: var(--deep); border-radius: 99px; padding: 4px; } .switch button { background: none; padding: 9px 16px; } .switch button[aria-pressed=true] { background: linear-gradient(90deg, #ee3f92, #8a4df5); }
 @media (max-width: 760px) { header { grid-template-columns: 1fr auto; } .switch { order: 1; } .room { order: 2; justify-self: end; gap: 6px; } .switch button { padding: 9px 11px; font-size: 14px; } .room a { font-size: 12px; padding: 9px 10px; } }
-ul.games { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, 1.2vw, 18px); grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 15vw, 230px), 1fr)); } .games li { background: var(--card); border-radius: 24px; padding: 10px 10px 14px; }
+@media (max-width: 480px) { header { column-gap: 6px; } .switch { padding: 3px; } .switch button { padding: 9px 8px; font-size: 13px; } .room { gap: 4px; } .room a { font-size: 11px; padding: 9px 8px; letter-spacing: .03em; } }
+ul.games { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, 1.2vw, 18px); grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 15vw, 230px), 1fr)); } .games li { background: var(--card); border-radius: 24px; padding: 10px 10px 14px; position: relative; }
 .games a { display: block; color: #fff; text-decoration: none; } .games svg, .games img { width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 16px; display: block; } .games b { display: block; font-size: 17px; line-height: 1.25; font-weight: 900; margin: 10px 6px 0; } .games small { display: block; font-size: 14px; color: var(--muted); margin: 0 6px; }
-@media (hover: hover) { .games li { transition: transform .12s; } .games li:hover { transform: translateY(-3px); } }
+.star { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: #1b1055b3; } .star svg, .switch svg { width: 22px; height: 22px; aspect-ratio: 1; border-radius: 0; display: block; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; } .star[aria-pressed=true] svg, .switch svg { fill: #ffc83d; stroke: #ffc83d; } .switch button:has(svg) { padding-block: 0; }
+@media (hover: hover) { .star { opacity: 0; transition: opacity .12s; } .games li:hover .star, .star:focus-visible, .star[aria-pressed=true] { opacity: 1; } .games li { transition: transform .12s; } .games li:hover { transform: translateY(-3px); } }
 #why { background: var(--deep); border-radius: 18px; padding: 12px 16px; font-weight: 800; }
 </style>
 </head>
@@ -24,15 +26,17 @@ ul.games { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10
 <main class="wide">
 <header>
 <h1>Trick Tiles</h1>
-<div class="switch" role="group" aria-label="What to play"><button type="button" data-for="solo">Singleplayer</button><button type="button" data-for="multi">Multiplayer</button></div>
+<div class="switch" role="group" aria-label="What to play"><button type="button" data-for="solo">Singleplayer</button><button type="button" data-for="multi">Multiplayer</button><button type="button" data-for="favs" aria-label="Favorites" title="Favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg></button></div>
 <div class="room"><a href="together.html#new">HOST</a><a href="together.html#join">JOIN</a></div>
 <a id="who" href="account.html">Log in</a>
 </header>
 <p id="why" role="status" hidden></p>
 <div id="solo" hidden></div>
 <div id="multi" hidden><ul class="games"></ul></div>
+<div id="favs" hidden><ul class="games"></ul><p id="none">Tap the star on a game to keep it here.</p></div>
 <p style="margin-top: 34px"><a href="feedback.html">Give feedback and request features</a></p>
 </main>
+<script src="app/save.js"></script>
 <script type="module" src="home.js"></script>
 </body>
 </html>
