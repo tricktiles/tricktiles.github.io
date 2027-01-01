@@ -1,0 +1,331 @@
+# How to get into each pose: the shapes on the way, then the pose itself.
+# "fig" names a shape, written like the ones in yoga.txt. After "way" and a pose's id, each line is a shape (or a pose's id) and what to do; "." is the pose itself.
+fig stand s50,70 h50,40 bow0 head90 a51,42,-1 a49,42,-1 l50,2,1,0 l49,2,1,0
+fig reach s50,70 h50,40 bow0 head90 a54,97,-1 a51,98,-1 l50,2,1,0 l49,2,1,0
+fig apart s50,70 h50,40 w8,5 bow0 head90 a37,43,-1 a63,43,1 l39,2,-1,-150 l61,2,1,-30
+fig wide s50,67 h50,37 w8,5 bow0 head90 a37,40,-1 a63,40,1 l31,2,-1,200 l69,2,1,-20
+fig wide-arms s50,67 h50,37 w6,3 bow0 head90 a16,67,1 a84,67,1 l30,3,1,200 l70,3,1,0
+fig stride s50,65 h50,35 bow0 head90 a52,36,-1 a50,36,-1 l70,3,1,0 l30,3,1,20
+fig stride-back-first s50,65 h50,35 bow0 head90 a52,36,-1 a50,36,-1 l30,3,1,20 l70,3,1,0
+fig squat s60,32 h42,15 bow4 head20 a62,3,1 a61,3,1 L56,27,48,10,-50 L57,28,49,10,-50
+fig all-fours s76,29 h45,22 bow1 head5 a77,2,1 a75,2,1 l27,3,1,180 l28,3,1,180
+fig step-in s75,31 h52,18 bow1 head10 a78,3,1 a76,3,1 l75,3,1,0 l24,3,1,180
+fig one-leg-back s78,30 h50,20 bow0 head15 a80,2,1 a78,2,1 l15,6,1,-70 l30,3,1,180
+fig forearms s72,17 h47,22 bow0 head-20 A74,4,88,3 A75,4,89,3 l28,3,1,180 l29,3,1,180
+fig belly s66,6 h38,6 bow0 head0 A56,12,65,3 A57,13,66,3 l1,3,1,180 l2,3,1,180
+fig belly-long s73,6 h45,6 bow0 head0 a47,5,-1 a46,5,-1 l8,3,1,180 l9,3,1,180
+fig kneel s52,52 h52,22 bow0 head90 a54,25,-1 a53,25,-1 l33,3,1,180 l34,3,1,180
+fig heels s29,43 h25,14 bow0 head88 a41,17,-1 a40,17,-1 L43,6,22,3,180 L44,6,23,3,180
+fig sit-back s45,38 h45,8 bow0 head90 a43,10,-1 a42,10,-1 l8,4,1,100 l9,4,1,100
+fig lean-back s64,25 h45,7 bow-2 head55 A72,12,64,3 A73,12,65,3 l8,4,1,105 l9,4,1,105
+fig knees-bent s80,6 h52,6 bow0 head0 a54,3,1 a55,3,1 l30,3,-1,180 l32,3,-1,180
+fig hug s76,6 h46,7 bow0 head0 a57,23,1 a56,23,1 L57,22,40,20,180 L58,21,41,19,180
+fig sit-knees s35,38 h35,8 bow0 head90 a45,20,1 a44,20,1 L47,23,59,8,0 L46,23,58,8,0
+fig hinge s75,48 h48,40 bow0 head5 a102,53,-1 a101,51,-1 l50,3,1,0 l48,3,1,0
+fig squat-front s50,58 h50,28 w8,5 bow0 head90 a42,50,-1 a58,50,1 l32,3,-1,200 l68,3,1,-20
+
+way cat-cow
+kneel Kneel with your knees under your hips
+all-fours Put your hands under your shoulders
+. Breathe in and arch, breathe out and round
+
+way bird-dog
+all-fours Start on hands and knees
+s76,29 h45,22 bow1 head5 a77,2,1 a75,2,1 l27,3,1,180 l12,6,1,-90 Slide one foot straight back
+. Lift that leg and the opposite arm
+
+way dead-bug
+knees-bent Lie on your back with your feet flat
+s75,6 h45,6 bow0 head0 a75,34,1 a74,34,1 L45,25,26,25,110 L46,25,27,25,110 Lift your knees over your hips and your arms up
+. Lower one arm and the opposite leg
+
+way bridge
+sit-back Sit down with your legs out
+knees-bent Lie back and bring your feet close to your hips
+. Press your feet down and lift your hips
+
+way mountain
+apart Stand with your feet apart
+. Bring them under your hips and grow tall
+
+way goddess
+apart Stand tall
+wide Step your feet wide, toes turned out
+. Bend your knees and lift your arms
+
+way puppy
+all-fours Start on hands and knees
+s72,20 h42,22 bow-1 head-10 a88,2,-1 a87,2,-1 l24,3,1,180 l25,3,1,180 Walk your hands forward
+. Let your chest sink, hips over your knees
+
+way thread-needle
+all-fours Start on hands and knees
+s74,30 h45,22 bow1 head10 a77,58,1 a76,2,1 l27,3,1,180 l28,3,1,180 Lift one arm and open your chest
+. Slide it under you until that shoulder rests down
+
+way sphinx
+belly Lie on your belly
+. Elbows under your shoulders, lift your chest
+
+way butterfly
+s50,37 h50,8 w8,5 bow0 head90 a40,9,-1 a60,9,1 L30,18,28,3,200 L70,18,72,3,-20 Sit tall with your feet apart
+. Bring your soles together and let your knees fall open
+
+way low-lunge
+all-fours Start on hands and knees
+step-in Step one foot between your hands
+. Sink your hips and lift your chest and arms
+
+way supine-twist
+s70,40 h40,40 w8,5 bow0 head0 a62,66,1 a62,14,1 l4,46,1,180 l4,34,1,180 Lie on your back
+s70,40 h40,40 w8,5 bow0 head0 a71,75,1 a71,5,1 L47,46,33,46,180 L47,34,33,34,180 Arms out wide, hug your knees in
+. Let both knees fall to one side
+
+way childs-pose
+kneel Kneel down
+heels Sit back on your heels
+. Fold forward and reach your arms out
+
+way legs-up-wall
+s32,37 h26,8 bow1 head85 a38,9,1 a37,9,1 L25,27,18,9,150 L26,27,19,9,150 Sit close to a wall
+s48,20 h24,7 bow-1 head40 A56,10,48,3 A57,10,49,3 L24,26,18,40,90 L25,26,19,40,90 Lean back and swing your legs up
+. Lie down and let your legs rest on the wall
+
+way plank
+all-fours Start on hands and knees
+one-leg-back Step one foot back
+. Step the other back and make one straight line
+
+way side-plank-knee
+all-fours Start on hands and knees
+s75,29 h47,18 bow0 head15 a76,2,1 A66,20,52,18 L33,3,15,3,180 l11,6,1,-90 Turn to the side and stretch your top leg out
+. Lift your hips and reach your top arm up
+
+way boat
+sit-knees Sit with your knees bent
+s28,33 h43,7 bow0 head100 a55,24,-1 a53,23,-1 L56,20,72,10,20 L55,20,71,10,20 Lean back and hold behind your knees
+. Lift your legs and reach your arms forward
+
+way chair
+stand Stand with your feet together
+reach Reach your arms up
+. Sit back as if there's a chair behind you
+
+way warrior-1
+stand Stand tall
+stride Take a big step
+. Bend your front knee and lift your arms
+
+way warrior-2
+apart Stand tall
+wide-arms Step wide and reach your arms out
+. Turn one foot out and bend that knee
+
+way triangle
+apart Stand tall
+wide-arms Step wide and reach your arms out
+s64,56 h50,34 w4,3 bow0 head50 a58,84,1 a92,44,1 l27,3,1,200 l73,3,1,0 Reach far over your front foot
+. Lower that hand to your shin and lift the other
+
+way downward-dog
+all-fours Start on hands and knees, toes tucked
+s74,22 h47,30 bow0 head-40 a91,2,-1 a89,2,-1 l31,3,1,0 l33,3,1,0 Lift your knees off the floor
+. Send your hips up and back
+
+way dolphin
+all-fours Start on hands and knees
+forearms Lower onto your forearms
+. Lift your hips and walk your feet in
+
+way locust
+belly-long Lie on your belly, arms by your sides
+. Lift your chest, arms and legs together
+
+way bow
+belly-long Lie on your belly
+s77,8 h50,6 bow-1 head15 a50,17,-1 a52,17,-1 L31,5,41,21,110 L32,5,43,21,110 Bend your knees and hold your ankles
+. Kick back into your hands and lift your chest
+
+way pigeon
+all-fours Start on hands and knees
+s74,31 h48,18 bow0 head20 a77,3,1 a75,3,1 l13,3,1,180 L66,11,50,3,180 Bring one shin forward and slide the other leg back
+. Lower your hips and sit tall
+
+way tree
+mountain Stand tall on both feet
+s50,70 h50,40 w8,4 bow0 head90 a38,46,-1 a62,46,1 L32,28,46,14,-60 l54,2,1,-60 Rest one foot on your other calf
+. Slide it higher if you like and lift your arms
+
+way warrior-3
+stand Stand tall
+reach Reach your arms up
+s68,63 h50,41 bow0 head50 a90,79,1 a88,77,1 l50,3,1,0 l26,13,1,-120 Lean forward and lift one leg behind you
+. Tip until you're one long line
+
+way chaturanga
+all-fours Start on hands and knees
+one-leg-back Step back into a plank, one foot at a time
+. Lower halfway, elbows close, then push up
+
+way side-plank
+all-fours Start on hands and knees
+plank Step back into a plank
+s79,31 h52,19 bow0 head22 a80,2,1 A70,22,56,20 l16,4,1,-90 l16,6,1,-90 Roll onto one hand and stack your feet
+. Lift your hips and reach your top arm up
+
+way half-moon
+s50,67 h50,37 w-6,-3 bow0 head90 a84,67,1 a16,67,1 l70,3,1,0 l30,3,1,200 Step wide and reach your arms out
+s76,43 h50,32 w-2,-3 bow0 head20 a76,12,1 a77,75,1 l75,3,1,0 l25,3,1,200 Lower into triangle
+s84,34 h58,38 bow0 head5 a88,7,1 a85,62,1 l62,3,1,0 l30,14,1,120 Put your bottom hand down ahead of your foot
+. Lift your back leg and open your chest
+
+way revolved-triangle
+stand Stand tall
+stride-back-first Step one foot forward, both legs straight
+s74,47 h50,33 bow0 head15 a78,20,1 a77,20,1 l28,3,1,20 l72,3,1,0 Fold forward with a long back
+. Twist and reach one arm up
+
+way crow
+stand Stand with your feet close together
+squat Squat and plant your hands
+s63,30 h42,28 bow5 head5 a61,2,1 a60,2,1 L57,23,44,10,-60 L58,24,45,10,-60 Lift your hips, knees on your upper arms
+. Lean forward until your feet float up
+
+way camel
+kneel Kneel with your hips over your knees
+s45,51 h52,22 bow-4 head110 A35,41,48,28 A36,41,49,28 l33,3,1,180 l34,3,1,180 Hands on your lower back, lift your chest
+. Reach back to your heels, one hand at a time
+
+way wheel
+knees-bent Lie on your back with your knees bent
+s68,6 h40,6 bow0 head0 A77,17,76,3 A76,17,74,3 l25,3,-1,180 l27,3,-1,180 Put your hands by your ears
+s70,14 h40,22 bow5 head-40 A81,14,78,2 A80,14,76,2 l25,3,-1,180 l27,3,-1,180 Press your hips up first
+. Straighten your arms into an arch
+
+way front-splits
+step-in Start in a low lunge
+s54,41 h52,13 bow0 head88 a66,16,1 a42,14,1 l83,3,1,40 l16,3,1,180 Slide your front heel forward, hands on blocks
+. Sink as far as feels good
+
+way headstand
+all-fours Start on hands and knees
+s57,17 h36,37 bow1 head-75 A67,5,53,3 A45,5,59,3 l20,4,1,0 l22,4,1,0 Head and forearms down, then lift your hips
+s50,16 h49,46 bow0 head-90 A61,5,47,3 A39,5,53,3 L66,38,54,24,-60 L67,39,55,25,-60 Walk in and tuck your knees
+. Slowly stretch your legs up
+
+way forearm-stand
+s53,17 h28,22 bow0 head-20 A54,4,68,3 A55,4,69,3 l9,3,1,180 l10,3,1,180 Start on your forearms and knees
+s54,18 h36,42 bow0 head-60 A52,4,66,3 A53,4,67,3 l19,9,1,-20 l21,9,1,-20 Lift your hips and walk your feet in
+s52,18 h48,48 bow0 head-30 A50,4,64,3 A51,4,65,3 l30,81,1,110 l33,14,1,-60 Lift one leg
+. Bring the other up to meet it
+
+way handstand
+s84,70 h84,40 bow0 head90 a81,43,1 a82,43,1 l84,2,-1,180 l85,2,-1,180 Stand facing a wall
+s56,29 h74,48 bow0 head-110 a51,2,1 a49,2,1 l88,13,-1,220 l90,13,-1,220 Hands down, a little way from it
+s51,30 h56,59 bow0 head-60 a51,2,1 a49,2,1 l50,96,1,90 l82,36,-1,200 Kick one leg up
+. Bring the other up and rest your heels
+
+way firefly
+squat Squat down low
+s56,29 h38,15 bow6 head30 a50,3,1 a48,3,1 L50,29,62,14,20 L49,28,61,13,20 Hands behind your feet, thighs on your arms
+. Lean back a little and straighten your legs
+
+way king-pigeon
+pigeon Start in pigeon
+s53,38 h50,9 bow-3 head105 a66,14,1 a40,16,1 L33,4,29,23,95 L69,6,55,3,180 Bend your back knee
+. Reach back for your foot and lift your chest
+
+way cobra
+belly Lie on your belly, hands under your shoulders
+. Peel your chest up with your back
+
+way standing-fold
+reach Stand and reach your arms up
+hinge Fold from your hips with a long back
+. Let your head hang
+
+way half-lift
+reach Stand and reach your arms up
+hinge Fold from your hips with a long back
+standing-fold Let your head hang
+. Hands to your shins and lengthen your back
+
+way seated-fold
+staff Sit with your legs out in front
+s34,38 h31,8 bow0 head90 a50,60,-1 a48,60,-1 l69,4,1,85 l68,4,1,85 Reach up and grow tall
+. Lean forward from your hips
+
+way staff
+sit-knees Sit with your knees bent
+. Stretch your legs out and sit tall
+
+way garland
+apart Stand with your feet apart
+squat-front Turn your toes out and start to squat
+. Go low, palms together inside your knees
+
+way corpse
+sit-back Sit down with your legs out
+lean-back Lean back onto your forearms
+. Lie down and let everything go
+
+way happy-baby
+knees-bent Lie on your back
+hug Hug your knees to your chest
+. Open your knees and hold your feet
+
+way seated-twist
+staff Sit with your legs out in front
+s40,38 h40,8 bow0 head92 a30,10,-1 A54,34,56,28 l78,4,1,85 L54,22,58,4,0 Step one foot over the other leg
+. Hug that knee and turn toward it
+
+way figure-four
+knees-bent Lie on your back with your knees bent
+s80,6 h51,7 bow0 head0 a54,4,1 a55,4,1 L43,23,34,6,150 L35,17,47,29,60 Cross one ankle over your other thigh
+. Pull your legs in toward you
+
+way forearm-plank
+forearms Start on your forearms and knees
+s76,18 h49,16 bow0 head10 A77,4,91,3 A76,4,90,3 l12,7,1,-70 l29,3,1,180 Step one foot back
+. Step the other back into one straight line
+
+way high-lunge
+stand Stand tall
+stride Step one foot far forward
+. Bend that knee, back heel lifted, arms up
+
+way side-angle
+wide-arms Step wide and reach your arms out
+warrior-2 Bend your front knee into Warrior II
+. Lower one hand and reach the other over your ear
+
+way reverse-warrior
+wide-arms Step wide and reach your arms out
+warrior-2 Bend your front knee into Warrior II
+. Slide your back hand down and reach up and back
+
+way lizard
+all-fours Start on hands and knees
+step-in Step one foot to the outside of your hands
+. Keep both hands inside it and sink your hips
+
+way upward-dog
+belly Lie on your belly, hands under your shoulders
+cobra Lift your chest
+. Straighten your arms and lift your thighs
+
+way gate
+s50,52 h50,22 w4,3 bow0 head90 a45,25,-1 a55,25,1 L47,4,45,4,180 L53,4,51,4,180 Kneel tall
+s50,52 h50,22 w4,3 bow0 head90 a23,55,1 a77,55,1 L47,4,45,4,180 l86,4,1,60 Stretch one leg out to the side, arms wide
+. Lean over that leg and reach your top arm across
+
+way dancer
+stand Stand tall
+s50,70 h50,40 bow0 head90 a38,46,-1 a70,84,1 L45,21,36,37,140 l50,3,1,0 Hold one foot behind you
+. Kick it back as you reach forward
+
+way standing-splits
+reach Stand and reach your arms up
+hinge Fold from your hips with a long back
+standing-fold Bring your hands down
+. Lift one leg up behind you

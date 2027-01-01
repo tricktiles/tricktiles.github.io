@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#1b1055"><meta name="referrer" content="no-referrer">
+<title>Feedback</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app"></main><script type="module">
+import { el, button } from './common.js'; import { api, loginLink, mine } from './account.js';
+const app = document.getElementById('app'), top = el('div', { cls: 'bar' }, el('a', { href: './', 'aria-label': 'Home' }, '‹'), el('h1', {}, 'Feedback')), about = el('p', { cls: 'muted' }, 'A new game, something that should change, or something that went wrong.');
+if (!mine()) app.append(top, about, loginLink('Log in to write to us'));
+else {
+  const text = el('textarea', { maxlength: 1000, 'aria-label': 'Your feedback', placeholder: 'Write it here' }), said = el('p', { cls: 'gold', role: 'status' });
+  const send = button('Send', async () => { if (!text.value.trim()) return text.focus(); send.disabled = true; try { const [c, r] = await api('my/wish', { text: text.value }); if (c === 200) { text.value = ''; said.textContent = 'Sent. Thank you!'; } else said.textContent = r.error; } catch { said.textContent = "Can't reach the server. Try again"; } send.disabled = false; }, 'hot full');
+  app.append(top, about, text, send, said);
+}
+</script></body></html>

@@ -1,0 +1,608 @@
+# One pose a block. Progress is saved by the id on the first line, so ids never change.
+# time: sets, amount, unit (sec, reps or breaths), seconds each, sides
+# fig: s shoulder, h hip, bow back bend, head direction, a arm to hand, A arm by joints, l leg to ankle, L leg by joints, w widths. More than one fig takes turns.
+cat-cow
+name Cat-cow
+level 1
+time 1 8 reps 6 1
+works spine, core
+how Start on hands and knees. Breathe in, drop your belly and look up. Breathe out, round your back and look down.
+feel A gentle stretch along your whole back.
+care Move slowly. Go smaller if your neck or wrists pinch.
+fig s76,29 h45,22 bow8 head-65 a77,2,1 a75,2,1 l27,3,1,180 l28,3,1,180
+fig s76,29 h45,22 bow-7 head50 a77,2,1 a75,2,1 l27,3,1,180 l28,3,1,180
+
+bird-dog
+name Bird dog
+level 1
+time 2 8 reps 4 2
+works core, back
+how Start on hands and knees. Reach one arm forward and the opposite leg back. Hold for a moment, then lower.
+feel Your belly and lower back working to keep you steady.
+care Keep your hips level and your lower back flat.
+fig s76,29 h45,22 bow1 head5 a77,2,1 a104,31,1 l27,3,1,180 l7,25,1,180
+
+dead-bug
+name Dead bug
+level 1
+time 2 10 reps 4 2
+works deep core
+how Lie on your back with arms up and knees bent over your hips. Lower one arm and the opposite leg, then switch.
+feel Deep in your belly.
+care Keep your lower back pressed down. Don't lower as far if it lifts.
+fig s75,6 h45,6 bow0 head0 a75,34,1 a102,8,1 L45,25,26,25,110 l8,9,1,110
+
+bridge
+name Bridge
+level 1
+time 3 30 sec 1 1
+works glutes, back
+how Lie on your back with your feet flat, close to your hips. Press down and lift your hips.
+feel Your glutes and the backs of your thighs.
+care Don't turn your head while you're up. Ease down if your lower back pinches.
+fig s80,6 h54,22 bow2 head-3 a54,3,1 a55,3,1 l30,3,-1,180 l32,3,-1,180
+
+mountain
+name Mountain
+level 1
+time 1 5 breaths 5 1
+works posture
+how Stand tall with your feet under your hips. Relax your shoulders and reach up through the top of your head.
+feel Light work in your legs and belly.
+care Keep your knees soft, not locked.
+fig s50,70 h50,40 w8,5 bow0 head90 a38,43,-1 a62,43,1 l45,2,1,-120 l55,2,1,-60
+
+goddess
+name Goddess
+level 1
+time 3 30 sec 1 1
+works inner thighs, quads
+how Step your feet wide with toes turned out. Bend your knees over your toes and lift your arms like a cactus.
+feel Your inner thighs and the fronts of your thighs.
+care Keep your knees in line with your toes. Stand up a little if they hurt.
+fig s50,56 h50,27 w8,5 bow0 head90 A29,57,29,71 A71,57,71,71 l26,2,-1,200 l74,2,1,-20
+
+puppy
+name Puppy
+level 1
+time 1 45 sec 1 1
+works shoulders, upper back
+how From hands and knees, walk your hands forward and let your chest sink. Keep your hips over your knees.
+feel Your shoulders, armpits and upper back.
+care Back off if your shoulders pinch or your fingers tingle.
+fig s68,10 h40,22 bow-3 head-20 a95,2,-1 a94,2,-1 l22,3,1,180 l23,3,1,180
+
+thread-needle
+name Thread the needle
+level 1
+time 1 30 sec 1 2
+works shoulders, twist
+how From hands and knees, slide one arm under your chest until that shoulder and your head rest down.
+feel Behind the shoulder that's down, and your upper back.
+care Don't put your weight on your neck.
+fig s70,10 h45,22 bow2 head-20 a48,3,1 a96,3,-1 l27,3,1,180 l28,3,1,180
+
+sphinx
+name Sphinx
+level 1
+time 1 45 sec 1 1
+works lower back, posture
+how Lie on your belly with your elbows under your shoulders. Press your forearms down and lift your chest.
+feel A mild squeeze in your lower back and a stretch in your belly.
+care Lie down if your lower back pinches.
+fig s66,17 h38,6 bow-3 head65 A66,3,80,3 A67,3,81,3 l1,3,1,180 l2,3,1,180
+
+butterfly
+name Butterfly
+level 1
+time 1 60 sec 1 1
+works hips, inner thighs
+how Sit with the soles of your feet together and let your knees fall open. Sit tall.
+feel Your inner thighs.
+care Let your knees drop on their own. Don't push them down.
+fig s50,37 h50,8 w8,5 bow0 head90 a45,9,-1 a55,9,1 L28,10,46,4,0 L72,10,54,4,180
+
+low-lunge
+name Low lunge
+level 1
+time 1 30 sec 1 2
+works hip flexors
+how Step one foot forward and rest your back knee down. Sink your hips and lift your chest and arms.
+feel The front of your back hip.
+care Put a towel under your knee if it's sore. Keep your front knee over your ankle.
+fig s59,46 h57,16 bow-1 head85 a66,73,-1 a62,74,-1 l75,3,1,0 l24,3,1,180
+
+supine-twist
+name Supine twist
+level 1
+time 1 60 sec 1 2
+works spine
+how Lie on your back with your arms out. Hug your knees in, then let them both fall to one side.
+feel Your lower back, outer hip and chest.
+care Keep both shoulders down. Rest your knees on a pillow if they don't reach.
+top
+fig s70,40 h40,40 w8,5 bow0 head0 a71,75,1 a71,5,1 L36,20,18,24,180 L42,17,24,17,180
+
+childs-pose
+name Child's pose
+level 1
+time 1 60 sec 1 1
+works rest, back
+how Kneel, sit back on your heels and fold forward. Reach your arms out and rest your forehead down.
+feel An easy stretch in your back and hips.
+care Open your knees wider or use a pillow if your knees hurt.
+fig s53,10 h25,14 bow5 head-25 a80,3,-1 a79,3,-1 L40,4,21,3,180 L41,4,22,3,180
+
+legs-up-wall
+name Legs up the wall
+level 1
+time 1 180 sec 1 1
+works relaxation
+how Sit sideways by a wall, then swing your legs up it as you lie back. Rest your arms and breathe slowly.
+feel A light stretch in the backs of your legs. Mostly just rest.
+care Come down slowly if your feet tingle.
+wall 13
+fig s53,6 h23,6 bow0 head0 a30,3,1 a31,3,1 l19,44,1,90 l20,44,1,90
+
+plank
+name Plank
+level 2
+time 3 30 sec 1 1
+works core, arms
+how Put your hands under your shoulders and step your feet back. Make one straight line from head to heels.
+feel Your belly, shoulders and arms.
+care Drop your knees if your lower back sags.
+fig s80,30 h52,20 bow0 head20 a81,2,1 a79,2,1 l15,6,1,-70 l16,6,1,-70
+
+side-plank-knee
+name Side plank (knee down)
+level 2
+time 3 20 sec 1 2
+works obliques
+how Prop yourself on one hand with your bottom knee down. Lift your hips and reach your top arm up.
+feel The side of your waist nearest the floor.
+care Keep your hand under your shoulder. Use your forearm if your wrist hurts.
+fig s74,29 h48,16 bow0 head25 a76,2,1 a74,57,1 L34,3,16,3,180 l11,6,1,-90
+
+boat
+name Boat
+level 2
+time 3 20 sec 1 1
+works core, hip flexors
+how Sit, lean back a little and lift your legs. Reach your arms past your knees and keep your chest up.
+feel Your belly and the fronts of your hips.
+care Bend your knees if your back rounds.
+fig s28,31 h45,7 bow0 head100 a56,28,-1 a54,26,-1 l72,34,1,60 l71,33,1,60
+
+chair
+name Chair
+level 2
+time 3 30 sec 1 1
+works quads, glutes
+how Stand with your feet together, then sit back as if into a chair. Reach your arms up.
+feel Your thighs and glutes.
+care Keep your weight in your heels.
+fig s53,57 h40,30 bow0 head70 a68,80,-1 a65,82,-1 l50,3,1,0 l48,3,1,0
+
+warrior-1
+name Warrior I
+level 2
+time 1 30 sec 1 2
+works legs, hips
+how Take a big step forward and bend your front knee. Turn your hips forward and lift your arms.
+feel Your front thigh and the front of your back hip.
+care Keep your front knee over your ankle.
+fig s57,54 h56,24 bow-1 head85 a63,81,-1 a59,82,-1 l79,3,1,0 l24,3,1,20
+
+warrior-2
+name Warrior II
+level 2
+time 1 45 sec 1 2
+works legs, stamina
+how Stand wide, turn one foot out and bend that knee. Reach your arms out and look over your front hand.
+feel Your front thigh, and your shoulders after a while.
+care Don't let your front knee fall inward.
+fig s54,54 h54,24 w6,3 bow0 head90 a20,54,1 a88,54,1 l20,3,1,200 l78,3,1,0
+
+triangle
+name Triangle
+level 2
+time 1 30 sec 1 2
+works hamstrings, sides
+how Stand wide with straight legs. Reach over your front foot, then lower that hand to your shin and lift the other.
+feel The back of your front leg and your side.
+care Keep a small bend in your front knee.
+fig s76,43 h50,32 w2,3 bow0 head20 a77,75,1 a76,12,1 l25,3,1,200 l75,3,1,0
+
+downward-dog
+name Downward dog
+level 2
+time 3 30 sec 1 1
+works shoulders, hamstrings
+how From hands and knees, tuck your toes and lift your hips up and back. Press the floor away.
+feel The backs of your legs and your shoulders.
+care Bend your knees if your back rounds.
+fig s72,18 h50,38 bow0 head-65 a95,1,-1 a93,1,-1 l36,3,1,0 l38,3,1,0
+
+dolphin
+name Dolphin
+level 2
+time 3 20 sec 1 1
+works shoulders, core
+how Rest on your forearms with elbows under your shoulders. Lift your hips and walk your feet in.
+feel Your shoulders and upper back, and the backs of your legs.
+care Keep your head off the floor.
+fig s71,19 h49,39 bow0 head-125 A74,4,88,3 A75,4,89,3 l36,3,1,0 l38,3,1,0
+
+locust
+name Locust
+level 2
+time 3 20 sec 1 1
+works back, glutes
+how Lie on your belly with your arms by your sides. Lift your chest, arms and legs.
+feel All along your back, and your glutes.
+care Look down so your neck stays long.
+fig s73,15 h45,6 bow-3 head25 a47,19,-1 a46,17,-1 l8,15,1,180 l9,13,1,180
+
+bow
+name Bow
+level 2
+time 2 20 sec 1 1
+works front body, back
+how Lie on your belly, bend your knees and hold your ankles. Kick back to lift your chest and thighs.
+feel The fronts of your thighs, hips and chest.
+care Skip this one if your lower back is sore.
+fig s74,23 h50,8 bow-7 head60 a47,31,1 a49,31,1 L33,15,44,31,110 L34,14,46,31,110
+
+pigeon
+name Pigeon
+level 2
+time 1 60 sec 1 2
+works hips, glutes
+how From hands and knees, bring one shin forward and slide the other leg straight back. Sit tall or fold forward.
+feel The outer hip and glute of your front leg.
+care You shouldn't feel this in your knee. Try it lying on your back if you do.
+fig s56,38 h50,9 bow-2 head85 a69,13,1 a66,12,1 l12,3,1,180 L69,6,55,3,180
+
+tree
+name Tree
+level 2
+time 3 30 sec 1 2
+works balance, ankles
+how Stand on one leg and rest the other foot on your calf or inner thigh. Lift your arms.
+feel Your standing ankle, leg and hip.
+care Don't rest your foot on your knee. Stay near a wall if you wobble.
+fig s50,70 h50,40 w8,4 bow0 head90 a49,97,1 a51,97,-1 L29,32,49,24,-60 l54,2,1,-60
+
+warrior-3
+name Warrior III
+level 2
+time 3 20 sec 1 2
+works balance, glutes
+how Stand on one leg, lean forward and lift the other leg behind you. Reach your arms ahead.
+feel The glute and thigh of your standing leg.
+care Keep your standing knee soft. Use a chair for balance.
+fig s80,42 h50,40 bow0 head15 a108,45,1 a107,42,1 l50,3,1,0 l12,42,1,-90
+
+chaturanga
+name Chaturanga
+level 3
+time 3 5 reps 4 1
+works arms, chest, core
+how From plank, lower halfway with your elbows close to your ribs. Push back up.
+feel The backs of your arms, your chest and your belly.
+care Don't let your shoulders dip below your elbows. Do it on your knees first.
+fig s80,30 h52,20 bow0 head20 a81,2,1 a79,2,1 l15,6,1,-70 l16,6,1,-70
+fig s80,15 h51,12 bow0 head15 A66,15,72,2 A67,15,73,2 l13,7,1,-70 l15,7,1,-70
+
+side-plank
+name Side plank
+level 3
+time 3 30 sec 1 2
+works obliques, shoulders
+how From plank, roll onto one hand and stack your feet. Lift your hips and reach your top arm up.
+feel The side of your waist and the shoulder holding you up.
+care Drop your bottom knee if your hips sag.
+fig s78,31 h51,18 bow0 head25 a80,3,1 a78,59,1 l16,3,1,-90 l16,7,1,-90
+
+half-moon
+name Half moon
+level 3
+time 3 20 sec 1 2
+works balance, hips
+how From triangle, put your bottom hand down ahead of your foot. Lift your back leg and open your chest.
+feel The outer hip and the back of your standing leg.
+care Put your hand on a block or a thick book. Keep your standing knee soft.
+fig s87,33 h59,41 bow0 head-5 a89,5,1 a87,61,1 l61,3,1,0 l21,45,1,90
+
+revolved-triangle
+name Revolved triangle
+level 3
+time 1 30 sec 1 2
+works twist, hamstrings
+how Stand with one foot forward and both legs straight. Fold, bring the opposite hand to your front foot and twist open.
+feel The back of your front leg and your upper back.
+care Turn from your ribs, not your lower back. Use a block.
+fig s77,40 h50,33 bow2 head35 a80,69,1 a80,11,1 l27,3,1,20 l73,3,1,0
+
+crow
+name Crow
+level 3
+time 3 10 sec 1 1
+works arms, core
+how Squat and plant your hands. Rest your knees on your upper arms, lean forward and float your feet up.
+feel Your arms, shoulders and belly.
+care Put a pillow in front of your face. Stop if your wrists hurt.
+fig s66,28 h42,38 bow6 head-5 a61,2,1 a60,2,1 L57,26,39,22,180 L58,27,40,24,180
+
+camel
+name Camel
+level 3
+time 2 20 sec 1 1
+works chest, hip flexors
+how Kneel with your hips over your knees. Lift your chest and reach back, one hand at a time, to your heels.
+feel The fronts of your hips, belly and chest.
+care Keep your hands on your lower back if it pinches. Come up slowly if you're dizzy.
+fig s34,35 h52,22 bow-9 head150 a32,7,1 a33,7,1 l33,3,1,180 l34,3,1,180
+
+wheel
+name Wheel
+level 3
+time 3 5 breaths 5 1
+works back, shoulders
+how Lie on your back with your hands by your ears and feet by your hips. Push up into an arch.
+feel Your shoulders, chest and the fronts of your hips.
+care Do bridge first to warm up. Come down if your lower back or wrists hurt.
+fig s67,27 h38,34 bow9 head-75 a78,2,1 a76,2,1 l26,3,-1,180 l28,3,-1,180
+
+front-splits
+name Front splits
+level 3
+time 1 60 sec 1 2
+works hamstrings, hip flexors
+how From a low lunge, slide your front heel forward. Hold yourself up with your hands on blocks or books.
+feel The back of your front leg and the front of your back hip.
+care Go slowly and stay well short of pain. Never bounce.
+fig s50,38 h50,9 bow-1 head88 a65,15,1 a38,14,1 l87,4,1,70 l13,3,1,180
+blocks 65 38
+
+headstand
+name Headstand
+level 4
+time 1 10 sec 1 1
+works shoulders, core
+how Lace your fingers behind your head on the floor. Press your forearms down and lift your legs above you.
+feel Your shoulders and belly. Your arms should hold most of your weight.
+care Learn this with a teacher. Come down at once if your neck feels any pressure.
+fig s50,16 h50,46 bow0 head-90 A61,5,47,3 A39,5,53,3 l50,84,1,90 l52,84,1,90
+
+forearm-stand
+name Forearm stand
+level 4
+time 3 10 sec 1 1
+works shoulders, balance
+how From dolphin, walk your feet in and lift one leg, then the other.
+feel Your shoulders, upper back and belly.
+care Learn this with a teacher, and practice near a wall.
+fig s50,18 h51,48 bow-1 head-25 A49,4,63,3 A50,4,64,3 l49,86,1,90 l53,86,1,90
+
+handstand
+name Handstand
+level 4
+time 5 10 sec 1 1
+works arms, balance
+how Put your hands a little way from a wall. Kick up one leg at a time and rest your heels on the wall.
+feel Your shoulders, arms and belly.
+care Learn this with a teacher. Come down before your arms get tired.
+wall 41
+fig s50,30 h50,60 bow1 head-50 a51,2,1 a49,2,1 l47,98,1,90 l49,98,1,90
+
+firefly
+name Firefly
+level 4
+time 3 10 sec 1 1
+works arms, core
+how Squat with your arms between your legs and hands behind your feet. Rest your thighs on your arms and straighten your legs.
+feel Your arms, belly and the backs of your legs.
+care Learn this with a teacher. Warm up your wrists and hamstrings first.
+fig s53,31 h38,17 bow8 head55 a50,3,1 a48,3,1 l75,25,1,70 l74,22,1,70
+
+king-pigeon
+name King pigeon
+level 4
+time 1 20 sec 1 2
+works deep backbend, hips
+how From pigeon, bend your back knee. Reach overhead for your foot and lift your chest.
+feel Your chest, shoulders and the front of your back hip.
+care Learn this with a teacher. Stop if your lower back or front knee hurts.
+fig s47,37 h50,9 bow-6 head140 A42,50,29,41 A44,51,31,43 L33,4,29,24,95 L69,6,55,3,180
+
+cobra
+name Cobra
+level 1
+time 2 5 breaths 5 1
+works back, chest
+how Lie on your belly with your hands under your shoulders. Peel your chest up, using your back more than your arms.
+feel Your upper back working and your chest opening.
+care Keep your elbows bent and your hips down.
+fig s64,24 h38,6 bow-5 head70 a63,2,1 a62,2,1 l1,3,1,180 l2,3,1,180
+
+standing-fold
+name Standing forward fold
+level 1
+time 1 45 sec 1 1
+works hamstrings, back
+how Stand with your feet under your hips. Fold from your hips and let your head hang.
+feel The backs of your legs.
+care Bend your knees as much as you like. Come up slowly.
+fig s61,20 h46,40 bow4 head-95 a69,3,1 a67,3,1 l50,3,1,0 l48,3,1,0
+
+half-lift
+name Half lift
+level 1
+time 2 5 breaths 5 1
+works back, hamstrings
+how From a forward fold, slide your hands up to your shins. Lengthen your back until it's flat.
+feel The backs of your legs, and your back working.
+care Bend your knees if your back rounds.
+fig s76,42 h47,40 bow0 head-5 a57,20,1 a55,20,1 l51,3,1,0 l49,3,1,0
+
+seated-fold
+name Seated forward fold
+level 1
+time 1 60 sec 1 1
+works hamstrings, back
+how Sit with your legs out in front. Lean forward from your hips and rest your hands where they reach.
+feel The backs of your legs and your lower back.
+care Bend your knees or sit on a pillow. Don't pull on your feet.
+fig s56,19 h30,8 bow5 head-10 a76,8,-1 a75,8,-1 l68,4,1,85 l67,4,1,85
+
+staff
+name Staff
+level 1
+time 1 5 breaths 5 1
+works posture, core
+how Sit tall with your legs straight out and your toes up. Press your hands down beside your hips.
+feel Your back and thighs working to keep you tall.
+care Sit on a pillow if your lower back rounds.
+fig s35,38 h35,8 bow0 head90 a37,9,1 a35,9,1 l73,4,1,85 l72,4,1,85
+
+garland
+name Garland squat
+level 1
+time 1 45 sec 1 1
+works hips, ankles
+how Stand a little wider than your hips and squat down low. Bring your palms together inside your knees.
+feel Your inner thighs, hips and ankles.
+care Put a rolled towel under your heels if they lift.
+fig s50,46 h50,16 w8,5 bow0 head90 A35,35,48,41 A65,35,52,41 l31,3,-1,200 l69,3,1,-20
+
+corpse
+name Corpse
+level 1
+time 1 120 sec 1 1
+works rest
+how Lie on your back with your arms and legs loose. Close your eyes and let your breath slow down.
+feel Heavy and relaxed.
+care Put a pillow under your knees if your lower back aches.
+fig s75,6 h45,6 bow0 head0 a48,3,1 a49,3,1 l7,4,1,110 l8,4,1,100
+
+happy-baby
+name Happy baby
+level 1
+time 1 45 sec 1 1
+works hips, inner thighs
+how Lie on your back, bend your knees toward your armpits and hold your feet. Rock gently if it feels nice.
+feel Your hips and inner thighs.
+care Hold your shins if your shoulders lift.
+fig s76,6 h46,8 bow-1 head0 a59,34,1 a57,34,1 L60,21,57,38,0 L62,20,59,37,0
+
+seated-twist
+name Seated twist
+level 1
+time 1 30 sec 1 2
+works spine, hips
+how Sit with one leg straight and step the other foot over it. Hug or press that knee and turn toward it.
+feel Your middle back and outer hip.
+care Sit tall first, then turn. Don't force it.
+fig s40,38 h40,8 bow0 head100 a25,12,-1 A53,32,57,45 l78,4,1,85 L54,22,58,4,0
+
+figure-four
+name Figure four
+level 1
+time 1 45 sec 1 2
+works glutes, hips
+how Lie on your back with your knees bent. Cross one ankle over the other thigh and pull that leg in.
+feel The glute and outer hip of the crossed leg.
+care Keep your crossed foot flexed. You shouldn't feel it in your knee.
+fig s80,6 h50,8 bow-1 head0 a52,22,1 a51,22,1 L49,27,30,27,110 L36,21,52,29,60
+
+forearm-plank
+name Forearm plank
+level 2
+time 3 20 sec 1 1
+works core, shoulders
+how Rest on your forearms with elbows under your shoulders. Step back into one straight line.
+feel Your belly and shoulders.
+care Drop your knees if your lower back sags.
+fig s80,18 h51,13 bow0 head15 A80,4,94,3 A79,4,93,3 l12,7,1,-70 l13,7,1,-70
+
+high-lunge
+name High lunge
+level 2
+time 1 30 sec 1 2
+works quads, hip flexors
+how Step one foot far forward and bend that knee. Stay on the ball of your back foot and lift your arms.
+feel Your front thigh and the front of your back hip.
+care Lower your back knee if you wobble.
+fig s57,52 h56,22 bow-1 head85 a63,80,-1 a59,81,-1 l79,3,1,0 l19,9,1,-60
+
+side-angle
+name Extended side angle
+level 2
+time 1 30 sec 1 2
+works sides, legs
+how From Warrior II, lower one hand toward your front foot. Reach your other arm over your ear.
+feel All along your top side, and your front thigh.
+care Rest your forearm on your thigh if the floor is far.
+fig s78,41 h54,24 w2,3 bow0 head30 a102,59,1 a84,12,1 l19,3,1,200 l78,3,1,0
+
+reverse-warrior
+name Reverse warrior
+level 2
+time 1 30 sec 1 2
+works sides, legs
+how From Warrior II, slide your back hand down your back leg. Reach your front arm up and back.
+feel The side of your waist and your front thigh.
+care Keep your front knee bent, and don't lean on your back leg.
+fig s46,53 h54,24 w5,3 bow0 head105 a26,29,1 a38,83,1 l20,3,1,200 l78,3,1,0
+
+lizard
+name Lizard
+level 2
+time 1 45 sec 1 2
+works hips, hip flexors
+how From a low lunge, put both hands down inside your front foot. Let your hips sink.
+feel The front of your back hip and your inner thigh.
+care Use blocks or books under your hands.
+fig s81,31 h55,18 bow2 head15 a84,3,1 a82,3,1 l76,3,1,0 l23,3,1,180
+
+upward-dog
+name Upward dog
+level 2
+time 3 5 breaths 5 1
+works chest, arms
+how From your belly, press your hands down and straighten your arms. Lift your thighs off the floor.
+feel The front of your body, and your arms.
+care Do cobra if your lower back pinches.
+fig s67,34 h47,12 bow-5 head75 a69,5,1 a67,5,1 l9,5,1,180 l10,5,1,180
+
+gate
+name Gate
+level 2
+time 1 30 sec 1 2
+works sides, hamstrings
+how Kneel and stretch one leg out to the side. Lean over that leg and reach your top arm across.
+feel Your top side and your straight leg.
+care Put a towel under your knee.
+fig s63,49 h50,22 w2,3 bow3 head45 a88,63,1 a76,25,1 L47,4,45,4,180 l87,4,1,60
+
+dancer
+name Dancer
+level 3
+time 2 20 sec 1 2
+works balance, hip flexors
+how Stand on one leg and hold your other foot behind you. Kick it back as you reach forward.
+feel The front of your lifted thigh, your chest and your standing ankle.
+care Hold a wall. Stop if your lower back pinches.
+fig s73,57 h50,41 bow-4 head50 a47,66,-1 a100,69,1 L33,49,45,65,140 l51,3,1,0
+
+standing-splits
+name Standing splits
+level 3
+time 1 20 sec 1 2
+works hamstrings, balance
+how Fold over one leg with your hands on the floor. Lift your other leg up behind you.
+feel The back of your standing leg.
+care Bend your standing knee. Lift only as high as feels easy.
+fig s67,18 h50,41 bow2 head-115 a75,3,1 a73,3,1 l51,3,1,0 l30,74,1,115
