@@ -17,10 +17,10 @@ export const ALONE = {
 /** What goes in a game's card. */
 export function card(e, [name, who, about, art], long = true) { e.innerHTML = art; for (const [tag, text] of [['b', name], ...(who ? [['small', who]] : []), ...(long ? [['p', about]] : [])]) { const t = document.createElement(tag); t.textContent = text; e.append(t); } return e; }
 
-/** The app's own games, made for the browser by the app's webapp folder: {id, name, heading}, in the app's order. */
+/** The app's own games, made for the browser by the app's webapp folder: {id, name, heading}, in the app's order. Poly Twist is the only artistic one here, so it's with the puzzles. */
 export async function solo() {
   const together = 'Against the computer', well = 'Wellness and photos', all = await (await fetch('app/games.json')).json();
-  return all.map(g => ({ id: g.id, name: g.name, heading: g.heading || (g.tab === 'together' ? together : well) }));
+  return all.map(g => ({ id: g.id, name: g.name, heading: (g.id === 'poly' ? 'Puzzles' : g.heading) || (g.tab === 'together' ? together : well) }));
 }
 /** What its play time is called, where the same game for a whole room has its own. */
 export const played = id => id === 'kart' ? 'banana' : id;

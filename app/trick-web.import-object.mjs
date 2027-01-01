@@ -1,7 +1,7 @@
 
-import * as Li9za2lrby5tanM from './skiko.mjs?v=c4979413bb';
+import * as Li9za2lrby5tanM from './skiko.mjs?v=833ed38cb4';
 const QGpzLWpvZGEvY29yZQ = {};
-import * as d2FzbTpqcy1zdHJpbmc from './trick-web.js-builtins.mjs?v=c4979413bb';
+import * as d2FzbTpqcy1zdHJpbmc from './trick-web.js-builtins.mjs?v=833ed38cb4';
 
 const wasmJsTag = WebAssembly.JSTag;
 const wasmTag = wasmJsTag ?? new WebAssembly.Tag({ parameters: ['externref'] });
@@ -178,8 +178,6 @@ const js_code = {
     'kotlinx.coroutines.clearTimeout_$external_fun' : (_this, p0) => _this.clearTimeout(p0),
     'kotlinx.coroutines.setTimeout_$external_fun' : (p0, p1) => setTimeout(p0, p1),
     'org.khronos.webgl.getMethodImplForInt8Array' : (obj, index) => obj[index],
-    'org.khronos.webgl.setMethodImplForFloat32Array' : (obj, index, value) => { obj[index] = value; },
-    'org.khronos.webgl.setMethodImplForInt16Array' : (obj, index, value) => { obj[index] = value; },
     'org.khronos.webgl.setMethodImplForInt8Array' : (obj, index, value) => { obj[index] = value; },
     'org.khronos.webgl.Int8Array_$external_fun' : (p0) => new Int8Array(p0),
     'org.khronos.webgl.Int8Array_$external_fun_1' : (p0, p1, p2, isDefault0, isDefault1) => new Int8Array(p0, isDefault0 ? undefined : p1, isDefault1 ? undefined : p2, ),
@@ -187,8 +185,6 @@ const js_code = {
     'org.khronos.webgl.getParameter_$external_fun' : (_this, p0) => _this.getParameter(p0),
     'org.khronos.webgl.SAMPLES_$external_prop_getter' : (_this) => _this.SAMPLES,
     'org.khronos.webgl.Companion_$external_object_getInstance' : () => WebGLRenderingContext,
-    'org.khronos.webgl.Float32Array_$external_fun' : (p0) => new Float32Array(p0),
-    'org.khronos.webgl.Int16Array_$external_fun' : (p0) => new Int16Array(p0),
     'org.w3c.dom.clipboard.clipboardData_$external_prop_getter' : (_this) => _this.clipboardData,
     'org.w3c.dom.clipboard.ClipboardEvent_$external_class_instanceof' : (x) => x instanceof ClipboardEvent,
     'org.w3c.dom.css.cursor_$external_prop_setter' : (_this, v) => _this.cursor = v,
@@ -756,33 +752,6 @@ const js_code = {
     'androidx.compose.material3.internal.weakMap_js_code' : () => (new WeakMap()),
     'androidx.compose.material3.internal.set_$external_fun' : (_this, p0, p1) => _this.set(p0, p1),
     'androidx.compose.material3.internal.get_$external_fun' : (_this, p0) => _this.get(p0),
-    'android.opengl.g1' : (n, a) => trickGl.gl[n](a),
-    'android.opengl.g2' : (n, a, b) => trickGl.gl[n](a, b),
-    'android.opengl.g3' : (n, a, b, c) => trickGl.gl[n](a, b, c),
-    'android.opengl.g4' : (n, a, b, c, d) => trickGl.gl[n](a, b, c, d),
-    'android.opengl.gMake' : (k) => trickGl.make(k),
-    'android.opengl.gShader' : (k) => trickGl.shader(k),
-    'android.opengl.gSource' : (s, c) => trickGl.gl.shaderSource(trickGl.all[s], c),
-    'android.opengl.gCompile' : (s) => trickGl.gl.compileShader(trickGl.all[s]),
-    'android.opengl.gCompiled' : (s) => trickGl.gl.getShaderParameter(trickGl.all[s], 0x8B81),
-    'android.opengl.gWhy' : (s) => trickGl.gl.getShaderInfoLog(trickGl.all[s]),
-    'android.opengl.gAttach' : (p, s) => trickGl.gl.attachShader(trickGl.all[p], trickGl.all[s]),
-    'android.opengl.gLink' : (p) => trickGl.gl.linkProgram(trickGl.all[p]),
-    'android.opengl.gUse' : (p) => trickGl.gl.useProgram(trickGl.all[p]),
-    'android.opengl.gUniform' : (p, n) => trickGl.uniform(p, n),
-    'android.opengl.gAttrib' : (p, n) => trickGl.gl.getAttribLocation(trickGl.all[p], n),
-    'android.opengl.gBindBuffer' : (k, b) => trickGl.gl.bindBuffer(k, trickGl.all[b] ?? null),
-    'android.opengl.gBindTexture' : (k, b) => trickGl.gl.bindTexture(k, trickGl.all[b] ?? null),
-    'android.opengl.gFloats' : (k, a, u) => trickGl.gl.bufferData(k, a, u),
-    'android.opengl.gShorts' : (k, a, u) => trickGl.gl.bufferData(k, a, u),
-    'android.opengl.gLoose' : (a) => trickGl.loose(a),
-    'android.opengl.gPicture' : (w, h, a) => trickGl.picture(w, h, a),
-    'android.opengl.gInt' : (u, v) => trickGl.gl.uniform1i(trickGl.all[u], v),
-    'android.opengl.gU' : (u, n, a, b, c, d) => trickGl.numbers(u, n, a, b, c, d),
-    'android.opengl.gMatrix' : (u, v) => trickGl.gl.uniformMatrix4fv(trickGl.all[u], false, v),
-    'android.opengl.gPointer' : (a, n, t, s, f) => trickGl.gl.vertexAttribPointer(a, n, t, false, s, f),
-    'android.opengl.gOpen' : (w, h) => trickGl.open(w, h),
-    'android.opengl.gClose' : () => trickGl.close(),
     'android.provider.still' : () => matchMedia('(prefers-reduced-motion: reduce)').matches,
     'web.now' : () => performance.now(),
     'web.wall' : () => Date.now(),
@@ -805,11 +774,6 @@ const js_code = {
     'web.prefGet' : (k) => trickSave.get(k),
     'web.prefSet' : (k, v) => trickSave.set(k, v),
     'web.prefKeys' : (of) => trickSave.keys(of).join('\n'),
-    'web.fileNames' : () => [...trickSave.files.keys()].join('\n'),
-    'web.fileGet' : (p) => { const f = trickSave.files.get(p); return new Int8Array(f.buffer, f.byteOffset, f.byteLength) },
-    'web.filePut' : (p, b) => trickSave.putFile(p, new Uint8Array(b.buffer, b.byteOffset, b.byteLength)),
-    'web.fileTime' : (p) => trickSave.times.get(p) ?? 0,
-    'web.fileGone' : (p) => trickSave.putFile(p, null),
     'web.toFixed' : (v, n) => { const s = Math.abs(v).toString(); const r = s.includes('e') ? Math.abs(v) : +(Math.round(+(s + 'e' + n)) + 'e-' + n); return (v < 0 && r > 0 ? '-' : '') + r.toFixed(n) },
     'web.onKey' : (f) => trickHost.keys(f),
     'web.__convertKotlinClosureToJsClosure_3' : (f, trampoline) => getCachedJsObject(f, (p0, p1, p2) => trampoline(f, p0, p1, p2)),

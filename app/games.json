@@ -4,8 +4,6 @@
   {"id":"blaster","name":"Star Blaster","tab":"games","heading":"Arcade"},
   {"id":"mines","name":"Minesweeper","tab":"games","heading":"Arcade"},
   {"id":"keep","name":"Coin Keep","tab":"games","heading":"Arcade"},
-  {"id":"color","name":"Color by Number","tab":"games","heading":"Artistic"},
-  {"id":"craft","name":"Block Builder","tab":"games","heading":"Artistic"},
   {"id":"poly","name":"Poly Twist","tab":"games","heading":"Artistic"},
   {"id":"brain","name":"Brain Boost","tab":"games","heading":"Brain games"},
   {"id":"nono","name":"Picture Logic","tab":"games","heading":"Brain games"},
