@@ -1,6 +1,6 @@
 // Trick Tiles with any song on YouTube. Somebody pastes a link and picks the part they like. Then they tap its beat once, or let the page listen, and that makes the tiles.
 // What's kept is the link, the part, the tiles and the best scores, with the rest of their progress.
-import { button, el, stayAwake } from './common.js';
+import { button, el, keep, stayAwake } from './common.js';
 import { count } from './account.js';
 import { ask, canHear, enough, notes } from './listen.js';
 import { open } from './player.js';
@@ -72,8 +72,12 @@ async function pick({ id, at }) {
   const { signal } = off; let tries = 0; const wait = () => { if (signal.aborted) return; const n = player.length; if (n >= SHORTEST + 1) begin(n, player.name); else if (n) home('That video is too short'); else { if (++tries === 12) rest.firstChild.textContent = 'Press play on the video'; setTimeout(wait, 250); } }; wait();
 }
 
-/** The video next to, or over, something to tap. */
-const stage = (title, back, video, side) => show(true, title, back, el('div', { cls: 'both' }, video, el('div', { cls: 'side' }, side)));
+/** Something to tap, and the video under it. */
+function stage(title, back, video, side) {
+  const both = el('div', { cls: 'both' }, video, el('div', { cls: 'side' }, side)), size = button('', () => { keep.put('small video', !keep.get('small video', true)); fit(); }, 'size');
+  const fit = () => { const small = keep.get('small video', true); both.classList.toggle('mini', small); size.textContent = small ? 'Bigger video' : 'Smaller video'; };
+  fit(); show(true, title, back, both); app.firstChild.append(size);
+}
 
 /** Keeps a new song, and shows it. */
 function make(s, all) { const made = { v: s.id, name: s.name, from: s.from, to: s.to, made: Date.now(), tiles: all }, id = `${s.id}-${made.made.toString(36)}`; trickSave.set(AT + id, 's\t' + JSON.stringify(made)); song({ id, ...made }); }
@@ -120,7 +124,7 @@ function song(s, last = null) {
 }
 
 async function play(s, speed) {
-  const r = new Round(paced(s.tiles, speed)), fall = SPEEDS[speed][1], video = el('div', { cls: 'video' }), score = el('b', {}, '0'), run = el('span'), go = button('Start', () => begin(), 'hot full', { disabled: true }), lanes = el('canvas', { cls: 'lanes', 'aria-label': 'The tiles' }), g = lanes.getContext('2d'), flash = Array(LANES).fill(null); let over = false;
+  const r = new Round(paced(s.tiles, speed)), [, fall, high] = SPEEDS[speed], video = el('div', { cls: 'video' }), score = el('b', {}, '0'), run = el('span'), go = button('Start', () => begin(), 'hot full', { disabled: true }), lanes = el('canvas', { cls: 'lanes', 'aria-label': 'The tiles' }), g = lanes.getContext('2d'), flash = Array(LANES).fill(null); let over = false;
   const begin = () => { if (player.state === 'playing') player.pause(); else if (begun) player.play(); else { begun = true; player.play(s.from, s.to); } }; let begun = false;
   const end = () => { if (over) return; over = true; r.pass(Infinity); const record = r.score > best(s, speed); if (record) trickSave.set(`${BEST}${s.id}-${speed}`, 'i\t' + r.score); song(s, { ...r, stars: r.stars, speed, record }); };
   const hit = l => { if (!player || player.state !== 'playing') return; const got = r.tap(l, player.time()); flash[l] = { got, at: performance.now() }; if (got) { score.textContent = r.score; run.textContent = r.run > 2 ? `${r.run} in a row` : ''; } };
@@ -130,10 +134,12 @@ async function play(s, speed) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) player?.pause(); }, { signal: off.signal });
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, draw = () => {
     const k = Math.min(3, devicePixelRatio || 1), W = lanes.clientWidth, H = lanes.clientHeight; if (lanes.width !== Math.round(W * k) || lanes.height !== Math.round(H * k)) { lanes.width = Math.round(W * k); lanes.height = Math.round(H * k); }
-    const t = player && begun ? player.time() : s.from - 9, line = H * .84, w = W / LANES, tall = Math.min(64, H * .16), now = performance.now(); if (begun && player) { const was = r.run; r.pass(t); if (was && !r.run) run.textContent = ''; }
+    const t = player && begun ? player.time() : s.from - 9, line = H * .84, w = W / LANES, tall = Math.min(64, H * .13), now = performance.now(), top = line + tall / 2 - tall * high; r.early = Math.max(.17, (high - .5) * tall / line * fall); if (begun && player) { const was = r.run; r.pass(t); if (was && !r.run) run.textContent = ''; }
     g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); g.fillStyle = '#ffffff1f'; for (let i = 1; i < LANES; i++) g.fillRect(w * i - .5, 0, 1, H);
+    // Anywhere in here is fine for a tap. The boxes at the bottom are the beat itself.
+    g.fillStyle = '#ffffff1c'; g.beginPath(); g.roundRect(3, top, W - 6, tall * high, 14); g.fill();
     for (let l = 0; l < LANES; l++) { const f = flash[l], a = f ? 1 - (now - f.at) / 260 : 0; if (a > 0) { g.globalAlpha = a * .4; g.fillStyle = f.got ? INK[l] : '#fff'; g.fillRect(w * l, 0, w, H); g.globalAlpha = 1; } g.strokeStyle = INK[l]; g.lineWidth = 3; g.beginPath(); g.roundRect(w * l + 6, line - tall / 2, w - 12, tall, 12); g.stroke(); if (mouse) { g.fillStyle = '#ffffffa0'; g.font = '800 15px system-ui'; g.textAlign = 'center'; g.fillText(KEYS[l][3], w * (l + .5), Math.min(H - 6, line + tall / 2 + 20)); } }
-    for (const n of r.all) { const y = line - (n.t - t) / fall * line; if (y < -tall || y > H + tall) continue; if (n.got) { const a = 1 - (t - n.when) / .22; if (a <= 0) continue; g.globalAlpha = Math.min(1, a); const grow = (1 - a) * 14; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(w * n.lane + 8 - grow, line - tall / 2 - grow, w - 16 + grow * 2, tall + grow * 2, 14); g.fill(); g.globalAlpha = 1; if (n.got === 100) { g.fillStyle = '#25155e'; g.font = '900 15px system-ui'; g.textAlign = 'center'; g.fillText('Perfect', w * (n.lane + .5), line + 5); } continue; }
+    for (const n of r.all) { const y = line - (n.t - t) / fall * line; if (y < -tall || y > H + tall) continue; if (n.got) { const a = 1 - (t - n.when) / .22; if (a <= 0) continue; g.globalAlpha = Math.min(1, a); const grow = (1 - a) * 14, at = line - (n.t - n.when) / fall * line; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(w * n.lane + 8 - grow, at - tall / 2 - grow, w - 16 + grow * 2, tall + grow * 2, 14); g.fill(); g.globalAlpha = 1; g.fillStyle = '#25155e'; g.font = '900 15px system-ui'; g.textAlign = 'center'; g.fillText(n.got === 100 ? 'Perfect' : 'Good', w * (n.lane + .5), at + 5); continue; }
       g.globalAlpha = n.got === 0 ? .3 : 1; g.fillStyle = INK[n.lane]; g.beginPath(); g.roundRect(w * n.lane + 8, y - tall / 2, w - 16, tall, 12); g.fill(); g.globalAlpha = 1; }
     if (begun && player && t >= s.to - .05) end();
   };

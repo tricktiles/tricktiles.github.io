@@ -1,6 +1,7 @@
 // The working-out behind Trick Tiles with YouTube songs: links, beats, tiles and points. Nothing here touches the page. Times are in seconds into the video.
 export const LANES = 4, LEAST = 8, STEADY = 16, LONGEST = 40, SHORTEST = 10;
-export const SPEEDS = [['Easy', 2.2], ['Normal', 1.7], ['Hard', 1.3]];
+/** Each speed: its name, how many seconds a tile takes to come down, and how many tiles tall the place to tap them in is. */
+export const SPEEDS = [['Easy', 2.2, 5], ['Normal', 1.7, 3], ['Hard', 1.3, 2]];
 const round = t => Math.round(t * 100) / 100;
 
 /** The video a link is for, and where it starts, or null. */
@@ -40,12 +41,12 @@ export function paced(all, speed) {
   return all.flatMap(([t, l], i) => { const next = all[i + 1]; return !next || next[0] - t < .3 || next[0] - t > 1.5 ? [[t, l]] : [[t, l], [round((t + next[0]) / 2), [0, 1, 2, 3].filter(x => x !== l && x !== next[1])[i % 2]]]; });
 }
 
-/** One go at a song. Right on the beat is worth 100, and close is worth 50. */
+/** One go at a song. Right on the beat is worth 100, and anywhere else it may be tapped is worth 50. */
 export class Round {
-  constructor(all) { this.all = all.map(([t, lane]) => ({ t, lane, got: null })); this.score = this.run = this.best = 0; }
+  constructor(all) { this.all = all.map(([t, lane]) => ({ t, lane, got: null })); this.score = this.run = this.best = 0; /* How many seconds ahead a tile may be tapped. */ this.early = .17; }
   /** A tap in a lane: what it was worth, or 0 when there's nothing there, which costs nothing. */
   tap(lane, t) {
-    const n = this.all.find(n => n.got === null && n.lane === lane && Math.abs(n.t - t) < .17); if (!n) return 0;
+    const n = this.all.find(n => n.got === null && n.lane === lane && n.t - t < this.early && t - n.t < .17); if (!n) return 0;
     n.got = Math.abs(n.t - t) < .08 ? 100 : 50; n.when = t; this.score += n.got; this.best = Math.max(this.best, ++this.run); return n.got;
   }
   /** Lets go of the ones that went by. */
