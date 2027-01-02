@@ -1,6 +1,6 @@
 
 
-import { importObject, setWasmExports } from './trick-web.import-object.mjs?v=833ed38cb4'
+import { importObject, setWasmExports } from './trick-web.import-object.mjs?v=b46b2a4d71'
 
 let wasmInstance;
 

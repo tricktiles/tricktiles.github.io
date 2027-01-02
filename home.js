@@ -35,6 +35,6 @@ addEventListener('touchend', e => { if (!two) return; e.preventDefault(); if (e.
 // Coming back to this page, what's been done since is there too.
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
-const alone = [...(await solo()).map(g => [g.heading, 'one-' + g.id, 'app.html#' + g.id, [g.name, '', '', `<img src="app/card-${g.id}.webp" alt="" loading="lazy" width="400" height="200">`]]), ...Object.entries(ALONE).map(([page, [name, , , art]]) => ['Wellness and photos', 'one-' + page, page, [name, '', '', art]])];
+const alone = [...(await solo()).map(g => [g.heading, 'one-' + g.id, 'app.html#' + g.id, [g.name, '', '', `<img src="app/card-${g.id}.webp" alt="" loading="lazy" width="400" height="200">`]]), ...Object.entries(ALONE).map(([page, [name, heading, art]]) => [heading, 'one-' + page, page, [name, '', '', art]])];
 for (const title of [...new Set(alone.map(g => g[0]))].sort()) $('solo').append(el('h2', {}, title), el('ul', { cls: 'games' }, alone.filter(g => g[0] === title).map(([, ...game]) => add(...game))));
 stars(); await load().catch(() => {}); stars();

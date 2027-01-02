@@ -1,7 +1,7 @@
 
-import * as Li9za2lrby5tanM from './skiko.mjs?v=833ed38cb4';
+import * as Li9za2lrby5tanM from './skiko.mjs?v=b46b2a4d71';
 const QGpzLWpvZGEvY29yZQ = {};
-import * as d2FzbTpqcy1zdHJpbmc from './trick-web.js-builtins.mjs?v=833ed38cb4';
+import * as d2FzbTpqcy1zdHJpbmc from './trick-web.js-builtins.mjs?v=b46b2a4d71';
 
 const wasmJsTag = WebAssembly.JSTag;
 const wasmTag = wasmJsTag ?? new WebAssembly.Tag({ parameters: ['externref'] });

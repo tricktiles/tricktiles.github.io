@@ -71,6 +71,8 @@ export function learn(p, t) { const i = min(p.way.length - 1, max(0, Math.floor(
 /** The body while doing the pose, for ones that move back and forth. */
 export const holding = (p, t) => p.figs.length > 1 ? p.figs[0].toward(p.figs[1], (1 - cos(t * 2 * PI / max(3, p.each))) / 2) : p.figs[0];
 
+/** Skin, the same further away, and hair. Each pose always has the same person, as in the app (YogaArt.kt). */
+const PEOPLE = [['#c68e5f', '#a4764f', '#2b1d22'], ['#ffd7aa', '#d4b28d', '#7a452b'], ['#edb98f', '#c59a77', '#3a2430'], ['#a66e45', '#8a5b39', '#2b1d22'], ['#8a5638', '#73472e', '#1f171c']];
 /** Draws someone. [all] is every shape that has to fit, [glow] lights up what the pose works, and [flip] shows the other side. */
 export function figure(canvas, p, b, { glow = 0, flip = false, all = p.figs } = {}) {
   const r = canvas.getBoundingClientRect(), k = min(3, devicePixelRatio || 1), W = r.width || 120, H = r.height || 90, g = canvas.getContext('2d'); if (canvas.width !== Math.round(W * k) || canvas.height !== Math.round(H * k)) { canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); } g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round';
@@ -79,10 +81,10 @@ export function figure(canvas, p, b, { glow = 0, flip = false, all = p.figs } = 
   const at = q => P(W / 2 + (q.x - (left + right) / 2) * s * (flip ? -1 : 1), floor - q.y * s), line = (a, z, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(z.x, z.y); g.stroke(); }, bone = (a, z, w, c) => line(at(a), at(z), w * s, c), circle = (q, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fill(); }, box = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
   if (!p.top) line(P(W * .04, floor + 1.5 * s), P(W * .96, floor + 1.5 * s), 1.2 * s, '#ffffff66'); else { const q = at(P(flip ? right + 2 : left - 2, 61)); box(q.x, q.y, (right - left + 4) * s, 42 * s, 6 * s, '#ffffff26'); }
   if (p.wall != null) line(at(P(p.wall, 0)), at(P(p.wall, top)), 2 * s, '#ffffff66'); for (const x of p.blocks) { const q = at(P(x, 8)); box(q.x - 5 * s, q.y, 10 * s, 8 * s, 1.5 * s, '#ffc547'); }
-  const SKIN = '#ffd7aa', SHADE = '#d9a274', SHIRT = '#ff6fa8', TIGHTS = '#35c6d8', away = !b.facing, leg = (l, c, foot) => { bone(l[2], l[3], 4, foot); bone(l[0], l[1], 7.8, c); bone(l[1], l[2], 6.4, c); }, arm = (a, c) => { bone(a[0], a[1], 5.6, c); bone(a[1], a[2], 4.8, c); };
+  const [SKIN, SHADE, HAIR] = PEOPLE[[...p.id].reduce((n, c) => n + c.charCodeAt(0), p.id.length) % PEOPLE.length], SHIRT = '#ff6fa8', TIGHTS = '#35c6d8', away = !b.facing, leg = (l, c, foot) => { bone(l[2], l[3], 4, foot); bone(l[0], l[1], 7.8, c); bone(l[1], l[2], 6.4, c); }, arm = (a, c) => { bone(a[0], a[1], 5.6, c); bone(a[1], a[2], 4.8, c); };
   leg(b.legs[1], away ? '#2391a6' : TIGHTS, away ? SHADE : SKIN); arm(b.arms[1], away ? SHADE : SKIN); leg(b.legs[0], TIGHTS, SKIN); bone(b.shoulder, b.head, 4.5, SKIN);
   let last = b.hip; for (let i = 1; i <= 14; i++) { const u = i / 14, q = b.back(u); bone(last, q, 11 + max(0, b.width - 3) * u, u < .2 ? TIGHTS : SHIRT); last = q; }
-  const h = at(b.head), n = at(P(2 * b.head.x - b.shoulder.x, 2 * b.head.y - b.shoulder.y)), nl = hypot(n.x - h.x, n.y - h.y), nx = (n.x - h.x) / nl, ny = (n.y - h.y) / nl; circle(h, 7.2 * s, '#4a2b3f'); circle(P(h.x + nx * 8.5 * s, h.y + ny * 8.5 * s), 3.2 * s, '#4a2b3f'); circle(P(h.x - nx * 1.2 * s, h.y - ny * 1.2 * s), 5.9 * s, SKIN); arm(b.arms[0], SKIN);
+  const h = at(b.head), n = at(P(2 * b.head.x - b.shoulder.x, 2 * b.head.y - b.shoulder.y)), nl = hypot(n.x - h.x, n.y - h.y), nx = (n.x - h.x) / nl, ny = (n.y - h.y) / nl; circle(h, 7.2 * s, HAIR); circle(P(h.x + nx * 8.5 * s, h.y + ny * 8.5 * s), 3.2 * s, HAIR); circle(P(h.x - nx * 1.2 * s, h.y - ny * 1.2 * s), 5.9 * s, SKIN); arm(b.arms[0], SKIN);
   if (glow > 0) for (const q of spots(p, b).map(at)) { const c = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, 9 * s); c.addColorStop(0, `rgba(255,59,59,${.85 * glow})`); c.addColorStop(1, 'rgba(255,59,59,0)'); circle(q, 9 * s, c); }
 }
 function spots(p, b) {

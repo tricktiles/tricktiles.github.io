@@ -1,6 +1,6 @@
 // Gets the app's games going in the page: loads everything with a bar to show how far it is, and does for them what only the page can.
 const net = window.fetch.bind(window), V = new URL(import.meta.url).search, here = new URL('.', import.meta.url), $ = id => document.getElementById(id), home = new URL('..', here) + './';
-const sizes = {"assets.json":1581145,"fonts.bin":4531668,"skiko.wasm":7414882,"trick-web.wasm":7857418}, all = Object.values(sizes).reduce((a, b) => a + b), got = {};
+const sizes = {"assets.json":1581145,"fonts.bin":4526012,"skiko.wasm":7414882,"trick-web.wasm":7881653}, all = Object.values(sizes).reduce((a, b) => a + b), got = {};
 const bar = $('bar'), moved = () => { bar.value = Object.values(got).reduce((a, b) => a + b, 0) / all * 0.97 };
 const quiet = new URLSearchParams(location.search).has('list');
 /** A file, counting as it comes in. */
@@ -69,7 +69,7 @@ const saved = async () => {
 if (!works()) failed('This game needs a newer browser', 'no WebAssembly GC');
 else try {
   const [assets, fonts] = await Promise.all([load('assets.json').then(r => r.json()), load('fonts.bin').then(r => r.arrayBuffer()), saved()]);
-  host.assets = assets; for (const [n, from, size] of [["black",0,53252],["bold",53252,53016],["emoji",106268,4312300],["medium",4418568,52704],["regular",4471272,52676],["signs",4523948,7720]]) host.fonts[n] = new Int8Array(fonts, from, size);
+  host.assets = assets; for (const [n, from, size] of [["black",0,53252],["bold",53252,53016],["emoji",106268,4306644],["medium",4412912,52704],["regular",4465616,52676],["signs",4518292,7720]]) host.fonts[n] = new Int8Array(fonts, from, size);
   // The programs fetch their own parts, so they're counted on the way past.
   window.fetch = (u, o) => { const n = ['skiko.wasm', 'trick-web.wasm'].find(n => String(u?.url ?? u).includes('/' + n)); return n ? load(n) : net(u, o) };
   host.running = true; await import(new URL('trick-web.mjs' + V, here));
