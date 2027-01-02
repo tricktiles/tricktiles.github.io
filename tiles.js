@@ -1,5 +1,5 @@
 // The working-out behind Trick Tiles with YouTube songs: links, beats, tiles and points. Nothing here touches the page. Times are in seconds into the video.
-export const LANES = 4, LEAST = 8, STEADY = 16, LONGEST = 180, SHORTEST = 10;
+export const LANES = 4, LEAST = 8, STEADY = 16, LONGEST = 40, SHORTEST = 10;
 export const SPEEDS = [['Easy', 2.2], ['Normal', 1.7], ['Hard', 1.3]];
 const round = t => Math.round(t * 100) / 100;
 
@@ -33,8 +33,9 @@ export function beats(taps, to) {
 
 /** The tiles for some beats: [time, lane] each. They're made once and kept. Neighbors are never in the same lane. */
 export function tiles(times, random = Math.random) { let last = -1; return times.map(t => { let l = Math.floor(random() * (last < 0 ? LANES : LANES - 1)); if (last >= 0 && l >= last) l++; last = l; return [t, l]; }); }
-/** The same tiles at another speed: every other one, or with more in between. */
+/** The same tiles at another speed: every other one, or with more in between. Ones made by listening say which speed they start at. */
 export function paced(all, speed) {
+  if (all[0]?.length === 3) return all.filter(n => n[2] <= speed);
   if (speed === 0) return all.filter((_, i) => i % 2 === 0); if (speed === 1) return all;
   return all.flatMap(([t, l], i) => { const next = all[i + 1]; return !next || next[0] - t < .3 || next[0] - t > 1.5 ? [[t, l]] : [[t, l], [round((t + next[0]) / 2), [0, 1, 2, 3].filter(x => x !== l && x !== next[1])[i % 2]]]; });
 }

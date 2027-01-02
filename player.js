@@ -19,6 +19,8 @@ export async function open(box, id, at, on) {
     /** Where the music is right now. */
     time() { const now = performance.now() / 1000; clock.hear(p.getCurrentTime() || 0, now, state === 'playing'); return clock.time(now); },
     play(from, to) { if (from == null) p.playVideo(); else p.loadVideoById({ videoId: id, startSeconds: from, ...(to ? { endSeconds: to } : {}) }); },
+    /** Plays on from somewhere else in the video. */
+    seek(t) { p.seekTo(t, true); p.playVideo(); },
     pause() { p.pauseVideo(); }, close() { p.destroy(); },
   };
 }

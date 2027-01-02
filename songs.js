@@ -1,7 +1,8 @@
-// Trick Tiles with any song on YouTube. Somebody pastes a link, picks the part they like and taps its beat once, and that makes the tiles.
+// Trick Tiles with any song on YouTube. Somebody pastes a link and picks the part they like. Then they tap its beat once, or let the page listen, and that makes the tiles.
 // What's kept is the link, the part, the tiles and the best scores, with the rest of their progress.
 import { button, el, stayAwake } from './common.js';
 import { count } from './account.js';
+import { ask, canHear, enough, notes } from './listen.js';
 import { open } from './player.js';
 import { load } from './progress.js';
 import { LANES, LEAST, LONGEST, Round, SHORTEST, SPEEDS, STEADY, beat, beats, link, paced, stars, tiles } from './tiles.js';
@@ -44,16 +45,28 @@ function home(wrong = '') {
 
 /** Which part of the video. */
 async function pick({ id, at }) {
-  const video = el('div', { cls: 'video' }), rest = el('div', {}, el('p', { cls: 'muted center' }, 'Loading')); let from = at, to = at + 60;
+  const video = el('div', { cls: 'video' }), rest = el('div', {}, el('p', { cls: 'muted center' }, 'Loading')); let from = 0, to = 0;
   show(false, 'Pick the best part', leave, video, rest);
   if (!await watch(video, id, at)) return;
   const begin = (length, name) => {
-    from = Math.min(from, Math.max(0, Math.floor(length) - SHORTEST)); to = Math.min(to, Math.floor(length));
-    const title = el('input', { value: name || 'My song', maxlength: 80, 'aria-label': "The song's name" }), long = el('p', { cls: 'muted center' });
-    const line = (text, get, set) => { const slide = el('input', { type: 'range', min: 0, max: Math.floor(length), 'aria-label': text, oninput: () => { set(+slide.value); fix(); } }), b = el('b'); return { es: [el('span', {}, text), slide, button('Now', () => { set(Math.round(player.time())); fix(); }, '', { 'aria-label': `${text} where the video is now`, title: 'Where the video is now' }), el('span'), b, el('span')], put() { slide.value = get(); b.textContent = clock(get()); } }; };
-    const a = line('Start', () => from, v => { from = Math.min(v, Math.floor(length) - SHORTEST); to = Math.min(Math.max(to, from + SHORTEST), from + LONGEST); }), z = line('End', () => to, v => { to = Math.max(v, SHORTEST); from = Math.max(Math.min(from, to - SHORTEST), to - LONGEST); });
-    const fix = () => { a.put(); z.put(); long.textContent = `${clock(to - from)} long`; };
-    rest.replaceChildren(el('div', { cls: 'when' }, a.es), el('div', { cls: 'when' }, z.es), long, title, el('div', { cls: 'pair' }, button('Listen', () => player.play(from, to)), button('Next', () => tap({ id, from, to, name: title.value.trim() || 'My song' }), 'hot'))); fix();
+    // Without a time in the link it starts a third of the way in, where a song has usually got going.
+    from = Math.min(at || Math.round(length / 3), Math.max(0, Math.floor(length) - 30)); to = Math.min(from + 30, Math.floor(length));
+    const part = () => ({ id, from, to, name: title.value.trim() || 'My song' }), say = el('p', { cls: 'error center', role: 'status' }), title = el('input', { value: name || 'My song', maxlength: 80, 'aria-label': "The song's name" }), long = el('p', { cls: 'muted center' });
+    // Plays from anywhere, and stops where the part ends.
+    let until = false; const playAt = t => { until = true; player.seek(t); }, least = n => Math.max(0, n), whole = Math.floor(length);
+    const line = (text, get, set, listen) => {
+      const go = v => { set(Math.min(whole, least(v))); fix(); listen(); }, slide = el('input', { type: 'range', min: 0, max: whole, 'aria-label': text, oninput: () => { set(+slide.value); fix(); }, onchange: listen }), b = el('b');
+      const small = (t, label, v) => button(t, () => go(v()), '', { 'aria-label': `${text} ${label}`, title: label });
+      return { e: el('div', { cls: 'when' }, el('span', {}, text, ' ', b), el('span', {}, small('−1', 'a second earlier', () => get() - 1), small('+1', 'a second later', () => get() + 1), small('Now', 'where the video is now', () => Math.round(player.time()))), slide), put() { slide.value = get(); b.textContent = clock(get()); } };
+    };
+    const a = line('Start', () => from, v => { from = Math.min(v, whole - SHORTEST); to = Math.min(Math.max(to, from + SHORTEST), from + LONGEST); }, () => playAt(from)), z = line('End', () => to, v => { to = Math.max(v, SHORTEST); from = Math.max(Math.min(from, to - SHORTEST), to - LONGEST); }, () => playAt(Math.max(from, to - 4)));
+    const strip = el('input', { type: 'range', step: .1, cls: 'strip', 'aria-label': 'Play from anywhere in your part', oninput: () => { held = performance.now(); move(+strip.value); }, onchange: () => playAt(+strip.value) }), where = el('b'), ends = [el('span'), el('span')]; let held = 0;
+    const move = t => { const on = Math.min(to, Math.max(from, t)); strip.value = on; where.textContent = clock(on); strip.style.setProperty('--at', (on - from) / (to - from) * 100 + '%'); };
+    const fix = () => { a.put(); z.put(); strip.min = from; strip.max = to; ends[0].textContent = clock(from); ends[1].textContent = clock(to); long.textContent = `${to - from} seconds. It can be ${SHORTEST} to ${LONGEST}`; move(player.time()); };
+    frames(() => { if (!player) return; const t = player.time(); if (performance.now() - held > 600) move(t); if (until && player.state === 'playing' && t >= to && t < to + 1) { until = false; player.pause(); } toggle.textContent = player.state === 'playing' ? 'Pause' : 'Play'; });
+    const toggle = button('Play', () => { if (player.state === 'playing') return player.pause(); const t = player.time(); playAt(t >= from && t < to - .3 ? t : from); });
+    rest.replaceChildren(el('div', { cls: 'part' }, strip, el('div', { cls: 'ends' }, ends[0], where, ends[1])), el('div', { cls: 'pair' }, toggle, button('Hear the end', () => playAt(Math.max(from, to - 4)))), a.e, z.e, long, title,
+      ...canHear() ? [button('Find the notes for me', () => hear(part(), m => { say.textContent = m; }), 'hot full'), el('p', { cls: 'muted small center' }, 'Your browser will ask to share this tab, so it can hear the song.')] : [], button('Tap the beat', () => tap(part()), canHear() ? 'full' : 'hot full'), say); fix();
   };
   // Some videos only say how long they are once they've played a bit.
   const { signal } = off; let tries = 0; const wait = () => { if (signal.aborted) return; const n = player.length; if (n >= SHORTEST + 1) begin(n, player.name); else if (n) home('That video is too short'); else { if (++tries === 12) rest.firstChild.textContent = 'Press play on the video'; setTimeout(wait, 250); } }; wait();
@@ -62,10 +75,29 @@ async function pick({ id, at }) {
 /** The video next to, or over, something to tap. */
 const stage = (title, back, video, side) => show(true, title, back, el('div', { cls: 'both' }, video, el('div', { cls: 'side' }, side)));
 
+/** Keeps a new song, and shows it. */
+function make(s, all) { const made = { v: s.id, name: s.name, from: s.from, to: s.to, made: Date.now(), tiles: all }, id = `${s.id}-${made.made.toString(36)}`; trickSave.set(AT + id, 's\t' + JSON.stringify(made)); song({ id, ...made }); }
+
+/** Listening to the part once, to find its notes. [sorry] hears why it couldn't, before the page changes. */
+async function hear(s, sorry) {
+  let ears; try { ears = await ask(); } catch (e) { return sorry(e.message); }
+  const video = el('div', { cls: 'video' }), bar = el('progress', { max: s.to - s.from, value: 0, 'aria-label': 'How far it is' }), found = el('b', {}, '0'), word = el('p', { cls: 'center', role: 'status' }, 'Starting'); let begun = false, over = false;
+  stage('Listening', leave, video, [el('p', { cls: 'muted center' }, 'Leave the sound on'), el('div', { cls: 'found' }, found, 'notes', bar, word), button('Tap the beat instead', () => tap(s), 'full')]);
+  const { signal } = off; signal.addEventListener('abort', ears.stop);
+  const end = () => {
+    if (over || signal.aborted) return; over = true; const all = notes(ears.ear.frames, s.from, s.to); if (enough(all)) return make(s, all);
+    player.pause(); ears.stop(); word.textContent = ears.ear.loudest < .002 ? "It couldn't hear anything. Is the video muted?" : "It couldn't find enough notes in that part. Try tapping the beat";
+  };
+  ears.ended(end);
+  if (!await watch(video, s.id, s.from, x => { if (x === 'ended' && begun) end(); else if (!over) word.textContent = { playing: 'Listening', paused: 'Paused' }[x] ?? 'Waiting for the video'; })) return;
+  ears.start(() => player?.state === 'playing' ? player.time() : null); begun = true; player.play(s.from, s.to); let shown = 0;
+  frames(() => { if (over || !player) return; const t = player.time(); if (t >= s.to - .05) return end(); if (performance.now() - shown > 500) { shown = performance.now(); bar.value = Math.max(0, t - s.from); found.textContent = paced(notes(ears.ear.frames, s.from, s.to), 1).length; } });
+}
+
 /** Tapping along, once, to find the beat. Starting the video takes a whole click: phones don't let a page play sound for less. */
 async function tap(s) {
   let taps = [], begun = false, done = false, used = false; const video = el('div', { cls: 'video' }), note = el('small'), word = el('span', {}, 'Start'), say = el('p', { cls: 'muted center' }, 'Tap along to the beat', el('span', { cls: 'keys' }, ', or use the space bar'));
-  const make = button('Make the tiles', () => finish(), 'hot full', { disabled: true });
+  const ready = button('Make the tiles', () => finish(), 'hot full', { disabled: true });
   const hit = () => {
     if (!player || done) return; if (!begun || player.state === 'ended') { begun = true; taps = []; player.play(s.from, s.to); word.textContent = 'Get ready'; return; }
     if (player.state === 'paused') player.play(); if (player.state !== 'playing') return;
@@ -73,11 +105,11 @@ async function tap(s) {
     // Going back in the video starts over.
     if (taps.length && t < taps.at(-1)) taps = []; taps.push(t); tell();
   };
-  const tell = () => { const ok = taps.length >= STEADY && beat(taps); word.textContent = taps.length || 'Tap'; note.textContent = ok ? 'Got it. Stop now, or keep going to get closer' : taps.length < STEADY ? `${STEADY - taps.length} more` : 'Keep going to the end'; make.disabled = taps.length < LEAST; };
-  const finish = () => { if (done || taps.length < LEAST) return; done = true; const made = { v: s.id, name: s.name, from: s.from, to: s.to, made: Date.now(), tiles: tiles(beats(taps, s.to)) }, id = `${s.id}-${made.made.toString(36)}`; trickSave.set(AT + id, 's\t' + JSON.stringify(made)); player.pause(); song({ id, ...made }); };
-  stage('Tap the beat', leave, video, [say, el('button', { type: 'button', cls: 'beat', onpointerdown: () => { used = player?.state === 'playing'; if (used) hit(); }, onclick: () => { if (!used && player?.state !== 'playing') hit(); used = false; } }, word, note), make]);
+  const tell = () => { const ok = taps.length >= STEADY && beat(taps); word.textContent = taps.length || 'Tap'; note.textContent = ok ? 'Got it. Stop now, or keep going to get closer' : taps.length < STEADY ? `${STEADY - taps.length} more` : 'Keep going to the end'; ready.disabled = taps.length < LEAST; };
+  const finish = () => { if (done || taps.length < LEAST) return; done = true; make(s, tiles(beats(taps, s.to))); };
+  stage('Tap the beat', leave, video, [say, el('button', { type: 'button', cls: 'beat', onpointerdown: () => { used = player?.state === 'playing'; if (used) hit(); }, onclick: () => { if (!used && player?.state !== 'playing') hit(); used = false; } }, word, note), ready]);
   keys(c => c === 'Space' && (hit(), true));
-  await watch(video, s.id, s.from, x => { if (x === 'playing' && !taps.length) { word.textContent = 'Tap'; note.textContent = `${STEADY} taps on the beat`; } if (x === 'ended') { if (taps.length >= STEADY) finish(); else { taps = []; word.textContent = 'Again'; note.textContent = 'A few more taps this time'; make.disabled = true; } } });
+  await watch(video, s.id, s.from, x => { if (x === 'playing' && !taps.length) { word.textContent = 'Tap'; note.textContent = `${STEADY} taps on the beat`; } if (x === 'ended') { /* A short, slow part may not have more beats than this. */ if (taps.length >= LEAST) finish(); else { taps = []; word.textContent = 'Again'; note.textContent = 'A few more taps this time'; ready.disabled = true; } } });
 }
 
 /** A song's own page: pick a speed. */
